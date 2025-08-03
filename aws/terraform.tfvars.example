@@ -1,0 +1,34 @@
+# Example terraform.tfvars file
+# Copy this file to terraform.tfvars and customize the values for your environment
+# The terraform.tfvars file should be kept private and not committed to version control
+
+# AWS Configuration
+aws_region = "us-west-2"  # Change to your preferred AWS region
+
+# Environment and Project Settings
+environment  = "dev"               # Options: dev, staging, prod
+project_name = "terraform-learning" # Use lowercase letters, numbers, and hyphens only
+
+# Network Configuration
+vpc_cidr           = "10.0.0.0/16"  # VPC CIDR block
+public_subnet_cidr = "10.0.1.0/24"  # Public subnet CIDR block
+
+# EC2 Configuration
+instance_type = "t2.micro"  # Use t2.micro for AWS Free Tier
+
+# Security Configuration
+# IMPORTANT: Replace "0.0.0.0/0" with your actual IP address for better security
+# You can find your IP at https://whatismyipaddress.com/
+ssh_cidr = "0.0.0.0/0"  # Allow SSH from anywhere (NOT recommended for production)
+
+# Key Pair Configuration
+# Uncomment and set this if you have an existing AWS key pair
+# key_pair_name = "my-key-pair"
+
+# Example with specific IP restriction:
+# ssh_cidr = "203.0.113.0/32"  # Replace with your actual public IP address
+
+# Example for production environment:
+# environment = "prod"
+# instance_type = "t3.small"
+# ssh_cidr = "10.0.0.0/8"  # Allow SSH only from private networks

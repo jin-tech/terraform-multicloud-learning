@@ -1,0 +1,42 @@
+# Example terraform.tfvars file for Azure
+# Copy this file to terraform.tfvars and customize the values for your environment
+# The terraform.tfvars file should be kept private and not committed to version control
+
+# Azure Configuration
+azure_region = "East US"  # Change to your preferred Azure region
+
+# Environment and Project Settings
+environment  = "dev"               # Options: dev, staging, prod
+project_name = "terraform-learning" # Use lowercase letters, numbers, and hyphens only
+
+# Network Configuration
+vnet_cidr           = "10.0.0.0/16"  # Virtual Network CIDR block
+public_subnet_cidr  = "10.0.1.0/24"  # Public subnet CIDR block
+
+# VM Configuration
+vm_size = "Standard_B1s"  # Use Standard_B1s for minimal cost
+admin_username = "azureuser"
+
+# Security Configuration
+# IMPORTANT: Replace "0.0.0.0/0" with your actual IP address for better security
+# You can find your IP at https://whatismyipaddress.com/
+ssh_cidr = "0.0.0.0/0"  # Allow SSH from anywhere (NOT recommended for production)
+
+# SSH Key Configuration
+# Option 1: Let Terraform read from default location (~/.ssh/id_rsa.pub)
+# ssh_public_key = null
+
+# Option 2: Specify your SSH public key directly
+# ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2E... your-email@example.com"
+
+# Example with specific IP restriction:
+# ssh_cidr = "203.0.113.0/32"  # Replace with your actual public IP address
+
+# Example for different regions:
+# azure_region = "West Europe"
+# azure_region = "West US 2"
+
+# Example for production environment:
+# environment = "prod"
+# vm_size = "Standard_B2s"
+# ssh_cidr = "10.0.0.0/8"  # Allow SSH only from private networks

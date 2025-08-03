@@ -1,0 +1,50 @@
+# Example terraform.tfvars file for Google Cloud Platform
+# Copy this file to terraform.tfvars and customize the values for your environment
+# The terraform.tfvars file should be kept private and not committed to version control
+
+# REQUIRED: Google Cloud Project Configuration
+project_id = "my-project-id"  # CHANGE THIS to your actual GCP project ID
+
+# GCP Configuration
+gcp_region = "us-central1"    # Change to your preferred GCP region
+gcp_zone   = "us-central1-a"  # Change to your preferred GCP zone
+
+# Environment and Project Settings
+environment  = "dev"               # Options: dev, staging, prod
+project_name = "terraform-learning" # Use lowercase letters, numbers, and hyphens only
+
+# Network Configuration
+subnet_cidr = "10.0.1.0/24"  # Subnet CIDR block
+
+# Compute Configuration
+machine_type = "e2-micro"  # Use e2-micro for minimal cost (eligible for free tier)
+ssh_username = "gceuser"   # Username for SSH access
+
+# Security Configuration
+# IMPORTANT: Replace "0.0.0.0/0" with your actual IP address for better security
+# You can find your IP at https://whatismyipaddress.com/
+ssh_cidr = "0.0.0.0/0"  # Allow SSH from anywhere (NOT recommended for production)
+
+# SSH Key Configuration
+# Option 1: Let Terraform read from default location (~/.ssh/id_rsa.pub)
+# ssh_public_key = null
+
+# Option 2: Specify your SSH public key directly
+# ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2E... your-email@example.com"
+
+# Example with specific IP restriction:
+# ssh_cidr = "203.0.113.0/32"  # Replace with your actual public IP address
+
+# Example for different regions and zones:
+# gcp_region = "europe-west1"
+# gcp_zone   = "europe-west1-b"
+
+# Example for production environment:
+# environment = "prod"
+# machine_type = "e2-small"
+# ssh_cidr = "10.0.0.0/8"  # Allow SSH only from private networks
+
+# How to find your project ID:
+# 1. Go to the Google Cloud Console (https://console.cloud.google.com/)
+# 2. Click on the project dropdown at the top of the page
+# 3. Your project ID will be displayed in the list
